@@ -86,7 +86,7 @@ body {
 
 /* Hero */
 .hero {
-  padding: 5.5rem 0 4.5rem;
+  padding: 5.5rem 0 3rem;
   background: linear-gradient(180deg, #f0f6ff 0%, #ffffff 100%);
   text-align: center;
 }
@@ -99,7 +99,7 @@ body {
   display: block;
   width: 220px;
   height: 220px;
-  margin: 0 auto 2rem;
+  margin: 2rem auto 0;
   border: 4px solid rgba(255, 255, 255, 0.8);
   border-radius: 50%;
   object-fit: cover;
