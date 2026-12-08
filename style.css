@@ -224,6 +224,12 @@ body {
   gap: 1.5rem;
 }
 
+.agama-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
 .card {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -373,5 +379,9 @@ body {
 
   .project-showcase {
     padding: 1.5rem;
+  }
+
+  .agama-grid {
+    grid-template-columns: 1fr;
   }
 }
