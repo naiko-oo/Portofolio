@@ -36,6 +36,42 @@ body {
   pointer-events: none;
 }
 .container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+.nav-tools { display: flex; gap: 1.25rem; align-items: center; }
+.theme-toggle {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.theme-toggle:hover { color: var(--paper); background: var(--ink); transform: rotate(15deg); }
+body[data-theme="dark"] {
+  --ink: #f3f2ec;
+  --muted: #aab5ac;
+  --paper: #18201d;
+  --line: #3d4b42;
+}
+body[data-theme="dark"] .projects-section { background: #222b25; }
+body[data-theme="dark"] .certificate-section { background: #0c100e; }
+body[data-theme="dark"] .project-role strong { color: var(--ink); }
+body[data-theme="dark"] .navbar { background: rgba(24, 32, 29, .92); }
+body[data-theme="dark"] .brand { color: #ffffff; }
+body[data-theme="dark"] .brand span { color: #18201d; background: var(--lime); }
+body[data-theme="dark"] .hero-portrait { background: #d8dcd6; }
+body[data-theme="dark"] .profile-photo { mix-blend-mode: multiply; opacity: .9; }
+body[data-theme="dark"] .certificate-info h3 { color: #f3f2ec; }
+body[data-theme="dark"] .certificate-section h2,
+body[data-theme="dark"] .certificate-section .section-caption { color: #ffffff !important; }
+body[data-theme="dark"] .contact-section { color: #18201d; }
+body[data-theme="dark"] .contact-section .section-number { color: #6f7770; }
+body[data-theme="dark"] .contact-section p:not(.section-number) { color: #495629; }
+body[data-theme="dark"] .contact-section .text-link { color: #18201d; border-color: #18201d; }
 .navbar {
   position: sticky;
   top: 0;
@@ -253,7 +289,7 @@ body {
 .project-list { display: grid; gap: 1.25rem; }
 .project-card {
   display: grid;
-  grid-template-columns: 70px 1fr 250px;
+  grid-template-columns: 70px 1fr 440px;
   gap: 2.5rem;
   padding: 2.6rem 0;
   border-top: 1px solid var(--ink);
@@ -270,6 +306,14 @@ body {
   color: var(--muted);
   font-size: .94rem;
 }
+.project-role {
+  margin-top: 1rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--lime);
+  color: var(--muted);
+  font-size: .82rem !important;
+}
+.project-role strong { color: var(--ink); }
 .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
 .project-tags span {
   padding: .32rem .6rem;
@@ -281,17 +325,18 @@ body {
 .project-links .text-link { font-size: .75rem; }
 .project-visual {
   position: relative;
-  min-height: 220px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   padding: 0;
-  background: var(--ink);
+  background: #fff;
 }
 .project-visual img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 220px;
-  object-fit: cover;
+  min-height: 0;
+  padding: .45rem;
+  object-fit: contain;
   transition: transform .3s ease;
 }
 .project-card:hover .project-visual img { transform: scale(1.04); }
@@ -300,7 +345,7 @@ body {
   inset: 0;
   content: "";
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(24, 32, 29, .05), rgba(24, 32, 29, .35));
+  background: linear-gradient(180deg, rgba(24, 32, 29, 0), rgba(24, 32, 29, .08));
 }
 .project-visual span {
   position: absolute;
@@ -323,6 +368,7 @@ body {
 .add-icon { color: var(--ink); font-size: 2.2rem; }
 .add-card h3 { margin: .35rem 0; color: var(--ink); font-size: 1.2rem; }
 .certificate-section { color: var(--paper); background: var(--ink); }
+.certificate-section .section-intro h2 { color: #f3f2ec; }
 .certificate-section .section-number, .certificate-section .lead { color: var(--lime); }
 .empty-certificate {
   display: flex;
@@ -364,8 +410,8 @@ body {
   .section-heading-row { display: block; }
   .section-caption { margin-top: 1rem; }
   .project-card { grid-template-columns: 35px 1fr; gap: 1rem; padding: 2rem 0; }
-  .project-visual { grid-column: 2; min-height: 190px; }
-  .project-visual img { min-height: 190px; }
+  .project-visual { grid-column: 2; width: 100%; min-height: 0; }
+  .project-visual img { min-height: 0; }
   .about-facts { gap: .7rem; margin-top: 2.5rem; }
   .app-skills { grid-template-columns: 1fr; margin-top: 2.5rem; }
   .about-facts div { padding-right: 0; }
